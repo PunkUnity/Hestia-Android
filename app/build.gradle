@@ -82,6 +82,9 @@ android {
         encoding "UTF-8"
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
+        // jmDNS 3.6.x calls Java 8 collection and stream APIs that only exist
+        // natively on Android 7.0 (API 24) and later.
+        coreLibraryDesugaringEnabled true
     }
 
     lint {
@@ -207,6 +210,8 @@ dependencies {
     implementation 'com.google.ai.edge.litert:litert:1.4.0'
     implementation 'com.google.ai.edge.litert:litert-gpu:1.4.0'
     implementation 'org.opencv:opencv:4.12.0'
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
     // Unit test dependencies
     testImplementation 'junit:junit:4.13.2'
